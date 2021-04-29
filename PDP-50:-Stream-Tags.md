@@ -6,10 +6,9 @@ Table of Contents:
 1. [Motivation](#motivation)  
 2. [Requirements](#requirements)  
 3. [Design](#design)  
-4. [Assumptions](#assumptions)  
+4. [API Changes](#API-changes)  
 5. [Limitations](#limitations)  
 6. [Server-Side Changes](#server-side-changes)  
-7. [Client API](#client-api)  
 
 ***
 
@@ -47,10 +46,8 @@ At a high level, the controller will use the workflow of UpdateStream to manage 
 
 # API Changes
 
-## Client API changes
-
 ## 1. Controller GPRC APIs
-The below GRPC APIs by the controller will be modified or added. The client(JAVA and RUST client) will use these APIs to implement the Stream Tag-related functionality. The user will be allowed to pass labels along with the StreamConfiguration while creating and updating a Stream. This implies
+The below GRPC APIs on the controller will be modified or added. The client(both JAVA and RUST client) will use these APIs to implement the Stream Tag-related functionality. The user will be allowed to pass labels along with the StreamConfiguration while creating and updating a Stream. This implies
 io.pravega.client.stream.StreamConfiguration` class will now contain a new attribute that represents a Set of Labels.
 
 a. **CREATE STREAM**
@@ -86,7 +83,7 @@ The below GRPC API will be added that will enable users to delete specific tags 
 public CompletableFuture<Void> deleteTags (String scopeName, String streamName, String... tags) 
 ```
 
-##2. REST APIs
+## 2. REST APIs
 The existing REST APIs on the controller will be updated to handle tags.
 - `/scopes/{scopeName}/streams`
 - `/scopes/{scopeName}/streams/{streamName}`
