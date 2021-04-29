@@ -27,51 +27,51 @@ Example labels:
 # Requirements
 The requirements for this feature are listed below.
 
-## 1. Syntax and character set
+## a. Syntax and character set
 * A valid Tag or singleton label can be up to 256 Unicode characters in length.
 * A Stream can be associated with up to 128 Tags.
 * A valid Tag or singleton label must begin with an alphanumeric character ([a-z0-9A-Z])
 * A valid tag contains dashes (-), equals(=), underscores (_), dots (.), and alphanumeric between.
 
-## 2. Security
+## b. Security
 * Same pattern as followed by other Controller APIs
   - READ permissions for all the get APIs.
   - READ_UPDATE permissions for all the update/create APIs.
 
-## 3. All the operations (CRUD) on Stream tags are under a given scope.
+## c. All the operations (CRUD) on Stream tags are under a given scope.
 
 
-# Design (TODO)
+# Design
 At a high level, the controller will use the workflow of UpdateStream to manage the tag and inverted index operation on the controller.
-(The details of this approach are being flushed out.)
+(TODO: The details of this approach are being flushed out.)
 
 # API Changes
 
 ## Client API changes
 
 ## 1. Controller GPRC APIs
-The below GRPC APIs by the controller will be modified or added. The client(JAVA and RUST client) will use these APIs to implement the Stream Tags related functionality. The user will be allowed to pass labels along with the StreamConfiguration while creating and updating a Stream. This implies
-io.pravega.client.stream.StreamConfiguration` class will now contain a new attribute which represents a Set of Labels.
+The below GRPC APIs by the controller will be modified or added. The client(JAVA and RUST client) will use these APIs to implement the Stream Tag-related functionality. The user will be allowed to pass labels along with the StreamConfiguration while creating and updating a Stream. This implies
+io.pravega.client.stream.StreamConfiguration` class will now contain a new attribute that represents a Set of Labels.
 
-a. CREATE STREAM
+a. **CREATE STREAM**
 The user can pass the labels to be associated with a Pravega Stream along with the Stream Configuration. The GRPC API will follow the below pattern. (No changes from the previous API here.)
 ```java 
 CompletableFuture<Boolean> createStream(final String scope, final String streamName, final StreamConfiguration streamConfig);
 ```
 
-b. UPDATE STREAM
+b. **UPDATE STREAM**
 The user will be able to update the labels along with the Stream COnfiguration using the updateStream API. The GRPC API will follow the below pattern. ( No changes from the previous controller API here.)
 ```java
 CompletableFuture<Boolean> updateStream(final String scope, final String streamName, final StreamConfiguration streamConfig);
 ```
 
-c. GET TAGS
+c. **GET TAGS**
 Get tags API is a new GRPC API that will enable users to fetch the current tags for a given Scope and Stream.
 ```java 
 CompletableFuture<Set<String>> getTags(final String scope, final String streamName);
 ```
 
-d. LIST STREAMs with a given tag(s).
+d. **LIST STREAMs** with a given tag(s).
 The below GRPC API will be added that will enable users to fetch Streams under a given Scope that matches the provided tags.
 ```java
 /**
@@ -80,21 +80,21 @@ The below GRPC API will be added that will enable users to fetch Streams under a
 public AsyncIterator<Stream> listStream(String scopeName, String... tags)
 ```
 
-5. DELETE TAGS for a given stream
+5. **DELETE TAGS **for a given stream
 The below GRPC API will be added that will enable users to delete specific tags for a Stream under a given Scope.
 ```java
 public CompletableFuture<Void> deleteTags (String scopeName, String streamName, String... tags) 
 ```
 
-## REST APIs
+##2. REST APIs
 The existing REST APIs on the controller will be updated to handle tags.
-- /scopes/{scopeName}/streams
-- /scopes/{scopeName}/streams/{streamName}
+- `/scopes/{scopeName}/streams`
+- `/scopes/{scopeName}/streams/{streamName}`
 
 
 # Limitations
-- The update/delete tag APIs are strongly consistent given that it treated similarly to an update stream operation.
-- The read and filter tag APIs will show the current state of the tags or streams. It will eventually reflect the correct state in the case any update operations are performed on the the stream/tags.
+- The update/delete tag APIs are strongly consistent given that it is treated similarly to an update stream operation.
+- The read and filter tag APIs will show the current state of the tags or streams. It will eventually reflect the correct state in case any update operations are performed on the stream/tags.
 
 
 # Server-Side Changes
