@@ -53,13 +53,15 @@ io.pravega.client.stream.StreamConfiguration` class will now contain a new attri
 a. **CREATE STREAM**
 The user can pass the labels to be associated with a Pravega Stream along with the Stream Configuration. The GRPC API will follow the below pattern. (No changes from the previous API here.)
 ```java 
-CompletableFuture<Boolean> createStream(final String scope, final String streamName, final StreamConfiguration streamConfig);
+CompletableFuture<Boolean> createStream(final String scope, final String streamName, 
+                                                            final StreamConfiguration streamConfig);
 ```
 
 b. **UPDATE STREAM**
 The user will be able to update the labels along with the Stream COnfiguration using the updateStream API. The GRPC API will follow the below pattern. ( No changes from the previous controller API here.)
 ```java
-CompletableFuture<Boolean> updateStream(final String scope, final String streamName, final StreamConfiguration streamConfig);
+CompletableFuture<Boolean> updateStream(final String scope, final String streamName, 
+                                                            final StreamConfiguration streamConfig);
 ```
 
 c. **GET TAGS**
@@ -77,14 +79,14 @@ The below GRPC API will be added that will enable users to fetch Streams under a
 public AsyncIterator<Stream> listStream(String scopeName, String... tags)
 ```
 
-5. **DELETE TAGS **for a given stream
+e. **DELETE TAGS** for a given stream
 The below GRPC API will be added that will enable users to delete specific tags for a Stream under a given Scope.
 ```java
-public CompletableFuture<Void> deleteTags (String scopeName, String streamName, String... tags) 
+public CompletableFuture<Void> deleteTags(String scopeName, String streamName, String... tags) 
 ```
 
 ## 2. REST APIs
-The existing REST APIs on the controller will be updated to handle tags.
+The below already existing REST APIs on the controller will be updated to handle tags.
 - `/scopes/{scopeName}/streams`
 - `/scopes/{scopeName}/streams/{streamName}`
 
