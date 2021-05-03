@@ -86,10 +86,9 @@ The below already existing REST APIs on the controller will be updated to handle
 - `/scopes/{scopeName}/streams/{streamName}`
 
 
-# Limitations
-- The update/delete tag APIs are strongly consistent given that it is treated similarly to an update stream operation.
-- The read and filter tag APIs will show the current state of the tags or streams. It will eventually reflect the correct state in case any update operations are performed on the stream/tags.
-
+# Consistency behaviour
+- The update tag APIs are strongly consistent given that it is treated similarly to an update stream operation.
+- In case of a concurrent read and update operation the read APIs will show the current state of the tags and once the future for the update operation completes the newer state will be returned.
 
 # Server-Side Changes
 ## Segment Store
