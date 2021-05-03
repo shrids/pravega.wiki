@@ -58,7 +58,7 @@ CompletableFuture<Boolean> createStream(final String scope, final String streamN
 ```
 
 b. **UPDATE STREAM**
-The user will be able to update the labels along with the Stream COnfiguration using the updateStream API. The GRPC API will follow the below pattern. ( No changes from the previous controller API here.)
+The user will be able to update the labels along with the Stream Configuration using the updateStream API. The GRPC API will follow the below pattern. ( No changes from the previous controller API here.)
 ```java
 CompletableFuture<Boolean> updateStream(final String scope, final String streamName, 
                                                             final StreamConfiguration streamConfig);
