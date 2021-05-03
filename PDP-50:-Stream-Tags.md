@@ -74,7 +74,8 @@ d. **LIST STREAMs** with a given tag(s).
 The below GRPC API will be added that will enable users to fetch Streams under a given Scope that matches the provided tags.
 ```java
 /**
- * List Streams under a scope which the matching tags. A continuation token will be used by GRPC server to paginate the results.
+ * List Streams under a scope which the matching tags. 
+ * A continuation token will be used by GRPC server to paginate the results.
  */
 public AsyncIterator<Stream> listStream(String scopeName, String... tags)
 ```
