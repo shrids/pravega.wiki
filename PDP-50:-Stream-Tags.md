@@ -29,7 +29,7 @@ The requirements for this feature are listed below.
 ## a. Syntax and character set
 * A valid Tag or singleton label can be up to `256` Unicode characters in length.
 * A Stream can be associated with up to `128` Tags.
-* A valid Tag or singleton label must begin with an alphanumeric character (`[a-z0-9A-Z]`)
+* ~~A valid Tag or singleton label must begin with an alphanumeric character (`[a-z0-9A-Z]`)~~
 * A valid tag contains dashes (`-`), equals(`=`), underscores (`_`), dots (`.`), and alphanumeric between.
 
 ## b. Security
@@ -78,12 +78,6 @@ The below GRPC API will be added that will enable users to fetch Streams under a
  * A continuation token will be used by GRPC server to paginate the results.
  */
 public AsyncIterator<Stream> listStream(String scopeName, String... tags)
-```
-
-e. **DELETE TAGS** for a given stream
-The below GRPC API will be added that will enable users to delete specific tags for a Stream under a given Scope.
-```java
-public CompletableFuture<Void> deleteTags(String scopeName, String streamName, String... tags) 
 ```
 
 ## 2. REST APIs
