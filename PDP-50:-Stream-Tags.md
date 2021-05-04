@@ -86,7 +86,7 @@ The below already existing REST APIs on the controller will be updated to handle
 - `/scopes/{scopeName}/streams/{streamName}`
 
 
-# Consistency behaviour
+# Consistency behavior
 - The update tag APIs are strongly consistent given that it is treated similarly to an update stream operation.
 - In case of a concurrent read and update operation the read APIs will show the current state of the tags and once the future for the update operation completes the newer state will be returned.
 
