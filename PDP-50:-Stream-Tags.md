@@ -30,7 +30,7 @@ The requirements for this feature are listed below.
 * A valid Tag or singleton label can be up to `256` Unicode characters in length.
 * A Stream can be associated with up to `128` Tags.
 * ~~A valid Tag or singleton label must begin with an alphanumeric character (`[a-z0-9A-Z]`)~~
-* A valid tag contains dashes (`-`), equals(`=`), underscores (`_`), dots (`.`), and alphanumeric between.
+* ~~A valid tag contains dashes (`-`), equals(`=`), underscores (`_`), dots (`.`), and alphanumeric between.~~
 
 ## b. Security
 * Same pattern as followed by other Controller APIs
