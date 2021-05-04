@@ -92,7 +92,7 @@ The below already existing REST APIs on the controller will be updated to handle
 
 # Server-Side Changes
 ## Segment Store
-- No changes expected here. The KVT APIs will be used by the controller.
+- No changes expected here. The controller will interact with the TableSegments to store the Tag metadata and the reverse index.
 
 ## Controller
 - TODO.
